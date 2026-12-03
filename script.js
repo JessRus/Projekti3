@@ -1,55 +1,54 @@
-// hae HTML-elementit jQeurya käyttäen
+// Hae HTML-elementit jQeurya käyttäen
 const inputBox = $("#inputBox");
 const listContainer = $("#listContainer");
 
 // Lataa tallenetut tehtävät sivulle
 listContainer.html(localStorage.getItem("tasks"));
 
-// Tehtävät merkitään tehdyksi
+// Tehtävät voi merkitä tehdyksi
 listContainer.on("click", "li", function () {
     $(this).toggleClass("checked");
 
-// Tallennetaan lista
+// Tallentaa listaan tehdyn merkinnän
     localStorage.setItem("tasks", listContainer.html());
 });
 
-//Poistetaan tehtävä
-listContainer.on("click", ".deleteButton", function (event) {
-    event.stopPropagation();
+// Poistetaan tehtävä
+listContainer.on("click", ".deleteButton", function () {
     $(this).parent().remove();
 
-// Tallennetaan lista poiston jälkeen
+// Tallennetaan listan poiston jälkeen
     localStorage.setItem("tasks", listContainer.html());
 });
 
-// Tehtävien lisäääminen
-window.addTask = function () {
 
+// Tehtävien lisäääminen
+function addTask() {
+
+    // Alert, jos jättää kentän tyhjäksi
     if (inputBox.val() === "") {
         alert("Pakko kirjoittaa jotain! :)");
 
     } else {
-        // uusi tehtävä luodaan
+        // Uusi tehtävä luodaan ja teksti lisätään
         const newToDo = $("<li></li>");
-        // tehtävän teksti lisätään
         newToDo.text(inputBox.val());
 
-        // poistonappi luodaan
+        // Poistonappi luodaan
         const deleteButton = $("<button></button>");
-
         deleteButton.text("Poista");
         deleteButton.addClass("deleteButton");
 
-        //Lisätään poistonappi tehtävään
+        // Lisätään poistonappi 
         newToDo.append(deleteButton);
 
-        // Tehtävä lisätään listaan
+        // Lisätään tehtävä 
         listContainer.append(newToDo);
 
-        //tallentaa listan
+        // Tallentaa listan
         localStorage.setItem("tasks", listContainer.html());
 
-        //Tyhjentää syöttökentän
+        // Tyhjentää syöttökentän
         inputBox.val("");
     }
     };
